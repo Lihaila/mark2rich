@@ -75,6 +75,21 @@ def main():
 <meta name="description" content="{e(S["en"]["desc"])}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/mark2rich/assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="{URL}/">
+<!-- Link previews: X, Slack and others read these without running the redirect script. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lihai La">
+<meta property="og:title" content="{e(S["en"]["title"])}">
+<meta property="og:description" content="{e(S["en"]["desc"])}">
+<meta property="og:url" content="{URL}/">
+<meta property="og:image" content="{URL}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@LihaiLaLLC">
+<meta name="twitter:title" content="{e(S["en"]["title"])}">
+<meta name="twitter:description" content="{e(S["en"]["desc"])}">
+<meta name="twitter:image" content="{URL}/assets/og.png">
 {hreflang}
 <script>(function(){{var L=["en","cn","jp","kr"],m=document.cookie.match(/(?:^|; )lang=(\\w+)/),c=m&&L.indexOf(m[1])>=0?m[1]:null;
 if(!c){{var n=(navigator.languages&&navigator.languages[0]||navigator.language||"en").toLowerCase();c=n.indexOf("zh")==0?"cn":n.indexOf("ja")==0?"jp":n.indexOf("ko")==0?"kr":"en";}}
