@@ -270,8 +270,24 @@
     if (mode === "rich") { e.preventDefault(); location.href = a.href + "#to-md"; }
   }));
 
-  md.value = localStorage.getItem(KEY) ?? T.sample;
+  // The browser keeps one saved text for every language page. If it is still an untouched example
+  // (in any language, including the older one with ":bug:"), show this page's example instead.
+  const norm = (t) => (t || "").replace(/ :bug:/g, " 🐛").trim();
+  const samples = T.samples.map(norm);
+  const savedMd = localStorage.getItem(KEY);
+  md.value = savedMd == null || samples.includes(norm(savedMd)) ? T.sample : savedMd;
+  const sampleRich = (t) => Mark2rich.render(t, { font: "keep" }).innerHTML;
   const savedRich = localStorage.getItem(RKEY);
-  rich.innerHTML = savedRich ? DOMPurify.sanitize(savedRich) : Mark2rich.render(T.sample, { font: "keep" }).innerHTML;
+  let richIsSample = !savedRich;
+  if (savedRich) {
+    const probe = document.createElement("div");
+    probe.innerHTML = DOMPurify.sanitize(savedRich);
+    const clean = probe.innerHTML;
+    richIsSample = T.samples.some((t) => {
+      probe.innerHTML = sampleRich(t);
+      return probe.innerHTML === clean;
+    });
+  }
+  rich.innerHTML = richIsSample ? sampleRich(T.sample) : DOMPurify.sanitize(savedRich);
   setMode(mode, false);
 })();

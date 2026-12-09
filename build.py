@@ -55,7 +55,7 @@ def main():
         vals = dict(ver, html_lang=HTML_LANG[loc], loc=loc, site_loc=loc, hreflang=hreflang, logo=LOGO,
                     lang_code=LANG_CODE[loc], lang_menu=menu, facts=facts,
                     ldjson=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-                    i18n_json=json.dumps({k: T[k] for k in CLIENT_KEYS}, ensure_ascii=False).replace("</", "<\\/"))
+                    i18n_json=json.dumps(dict({k: T[k] for k in CLIENT_KEYS}, samples=[S[l]["sample"] for l in LOCALES]), ensure_ascii=False).replace("</", "<\\/"))
         page = tpl
         for k, v in vals.items():
             page = page.replace("{{" + k + "}}", str(v))
