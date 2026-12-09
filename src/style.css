@@ -97,7 +97,16 @@ a { color: inherit; }
 
 /* the app's own row under the header: what it does + which direction */
 .toolbar { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 12px; }
-.tagline { margin: 0; color: var(--muted); font-size: 14px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tagline { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -.01em; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.faq { padding-top: 26px; }
+.faq h2 { font-size: 17px; margin: 0 0 12px; letter-spacing: -.01em; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 14px 28px 14px 0; font-size: 14.5px; font-weight: 600; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 11px; font-size: 20px; font-weight: 400; color: var(--faint); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 0 0 16px; color: var(--muted); font-size: 14px; max-width: 80ch; }
 
 /* ---------- buttons ---------- */
 .ghost, .primary, .seg button {
@@ -227,11 +236,11 @@ body[data-mode="md"] .m-rich, body[data-mode="rich"] .m-md { display: none !impo
 /* ---------- small screens ---------- */
 @media (max-width: 900px) {
   .container { padding-inline: 16px; }
-  .tagline { display: none; }
-  .toolbar { padding-top: 10px; padding-bottom: 10px; }
+  .toolbar { flex-wrap: wrap; row-gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .tagline { white-space: normal; font-size: 14px; flex-basis: 100%; }
   .mode { width: 100%; }
   .mode button[data-mode] { flex: 1; padding: 0 6px; font-size: 12.5px; }
-  main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 12px; height: calc(100svh - 62px - 56px); min-height: 480px; }
+  main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 12px; height: calc(100svh - 62px - 86px); min-height: 480px; }
   .tabs { display: flex; gap: 4px; padding: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .tabs button { flex: 1; height: 32px; border: 0; background: none; border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--muted); }
   .tabs button[aria-selected="true"] { background: var(--sunken); color: var(--ink); }

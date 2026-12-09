@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{title}}</title>
+<title>{{seo_title}}</title>
 <meta name="description" content="{{desc}}">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://lihaila.com/mark2rich/{{loc}}/">
 {{hreflang}}
 <meta property="og:type" content="website">
@@ -12,8 +13,12 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{desc}}">
 <meta property="og:url" content="https://lihaila.com/mark2rich/{{loc}}/">
-<meta property="og:image" content="https://lihaila.com/mark2rich/assets/og.png">
+<meta property="og:image" content="https://lihaila.com/mark2rich/assets/og-{{loc}}.png">
+<meta property="og:locale" content="{{og_locale}}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{desc}}">
+<meta name="twitter:image" content="https://lihaila.com/mark2rich/assets/og-{{loc}}.png">
 <meta name="twitter:site" content="@LihaiLaLLC">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,6 +30,7 @@
 <link rel="stylesheet" href="/mark2rich/assets/style.css?v={{v_css}}">
 <script defer src="/lh.js" data-website-id="c4d55362-095a-4d35-87e4-b20f66ed7f65"></script>
 <script type="application/ld+json">{{ldjson}}</script>
+<script type="application/ld+json">{{faqld}}</script>
 </head>
 <body data-view="edit" data-mode="md">
 <a class="skip-link" href="#main">{{skip}}</a>
@@ -43,7 +49,7 @@
   </nav>
 </header>
 <div class="toolbar container">
-  <p class="tagline">{{tagline}}</p>
+  <h1 class="tagline">{{h1}}</h1>
   <div class="mode" role="group" aria-label="{{mode_label}}">
     <button data-mode="md" aria-pressed="true">{{mode_md}}</button>
     <button id="swap" class="swap" title="{{swap_hint}}" aria-label="{{swap_hint}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12m0 0-3.5-3.5M19 7l-3.5 3.5M17 17H5m0 0 3.5 3.5M5 17l3.5-3.5"/></svg></button>
@@ -52,7 +58,6 @@
 </div>
 
 <main id="main">
-  <h1 class="sr">{{h1}}</h1>
   <div class="tabs" role="tablist">
     <button data-tab="edit" role="tab" aria-selected="true"><span class="m-md">{{markdown}}</span><span class="m-rich">{{richtext_in}}</span></button>
     <button data-tab="preview" role="tab" aria-selected="false"><span class="m-md">{{preview_tab}}</span><span class="m-rich">{{markdown}}</span></button>
@@ -121,6 +126,11 @@
   <h2>{{why_h}}</h2>
   <ul class="facts">{{facts}}</ul>
   <p class="works">{{works}} {{private}}</p>
+</section>
+
+<section class="faq container" id="faq">
+  <h2>{{faq_h}}</h2>
+  {{faq_html}}
 </section>
 
 <footer class="site-footer">

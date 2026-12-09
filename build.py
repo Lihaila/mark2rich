@@ -49,14 +49,25 @@ def main():
         menu = "".join(f'<a href="/mark2rich/{l}/" lang="{HTML_LANG[l]}" hreflang="{HTML_LANG[l]}" data-loc="{l}"'
                        f'{" aria-current=\"true\"" if l == loc else ""}>{FLAGS[l]}{LANG_NAME[l]}</a>' for l in LOCALES)
         facts = "".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in T["facts"])
+        org = {"@type": "Organization", "name": "Lihai La LLC", "url": "https://lihaila.com/",
+               "logo": "https://lihaila.com/attached_assets/products/mark2rich-icon.png"}
         ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "mark2rich",
-              "url": f"{URL}/{loc}/", "description": T["desc"], "inLanguage": HTML_LANG[loc],
-              "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)",
+              "alternateName": T["h1"], "url": f"{URL}/{loc}/", "description": T["desc"], "inLanguage": HTML_LANG[loc],
+              "image": f"{URL}/assets/og-{loc}.png", "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript",
+              "isAccessibleForFree": True, "featureList": [a for a, _ in T["facts"]],
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-              "publisher": {"@type": "Organization", "name": "Lihai La LLC", "url": "https://lihaila.com/"}}
+              "publisher": org, "author": org,
+              "sameAs": ["https://github.com/Lihaila/mark2rich"]}
+        faqld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": HTML_LANG[loc],
+                 "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                                for q, ans in T["faq"]]}
+        faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in T["faq"])
         vals = dict(ver, html_lang=HTML_LANG[loc], loc=loc, site_loc=loc, hreflang=hreflang, logo=LOGO,
                     flag=FLAGS[loc], social=SOCIAL, lang_menu=menu, facts=facts,
                     ldjson=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+                    faqld=json.dumps(faqld, ensure_ascii=False).replace("</", "<\\/"), faq_html=faq_html,
+                    og_locale={"en": "en_US", "cn": "zh_CN", "jp": "ja_JP", "kr": "ko_KR"}[loc],
                     i18n_json=json.dumps(dict({k: T[k] for k in CLIENT_KEYS}, samples=[S[l]["sample"] for l in LOCALES]), ensure_ascii=False).replace("</", "<\\/"))
         page = tpl
         for k, v in vals.items():
@@ -82,14 +93,14 @@ def main():
 <meta property="og:title" content="{e(S["en"]["title"])}">
 <meta property="og:description" content="{e(S["en"]["desc"])}">
 <meta property="og:url" content="{URL}/">
-<meta property="og:image" content="{URL}/assets/og.png">
+<meta property="og:image" content="{URL}/assets/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@LihaiLaLLC">
 <meta name="twitter:title" content="{e(S["en"]["title"])}">
 <meta name="twitter:description" content="{e(S["en"]["desc"])}">
-<meta name="twitter:image" content="{URL}/assets/og.png">
+<meta name="twitter:image" content="{URL}/assets/og-en.png">
 {hreflang}
 <script>(function(){{var L=["en","cn","jp","kr"],m=document.cookie.match(/(?:^|; )lang=(\\w+)/),c=m&&L.indexOf(m[1])>=0?m[1]:null;
 if(!c){{var n=(navigator.languages&&navigator.languages[0]||navigator.language||"en").toLowerCase();c=n.indexOf("zh")==0?"cn":n.indexOf("ja")==0?"jp":n.indexOf("ko")==0?"kr":"en";}}
