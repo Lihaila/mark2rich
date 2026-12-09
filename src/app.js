@@ -261,6 +261,19 @@
     document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
   }));
 
+  // ---- theme (same toggle and key as the other lihaila.com web apps) --------------------
+  $("#theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    store("lh-theme", root.dataset.theme);
+  });
+  // footer links to a direction switch here instead of reloading
+  document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    setMode(a.dataset.go, true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+
   // ---- language menu -------------------------------------------------------------------
   const lang = $("#lang"), menu = $("#langMenu");
   lang.addEventListener("click", (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; lang.setAttribute("aria-expanded", !menu.hidden); });

@@ -16,6 +16,8 @@ OUT = os.path.join(ROOT, "dist", "mark2rich")
 URL = "https://lihaila.com/mark2rich"
 e = lambda s: html.escape(s, quote=True)
 
+FLAGS = json.load(open(os.path.join(SRC, "partials", "flags.json")))  # same flags as Pickwise
+SOCIAL = open(os.path.join(SRC, "partials", "social.html")).read().rstrip()  # same links as the lihaila.com footer
 LOGO = open(os.path.join(ROOT, "brand", "logo.svg")).read().replace(
     "<svg ", '<svg class="logo" aria-hidden="true" ', 1).replace('id="g"', 'id="m2r-g"').replace("url(#g)", "url(#m2r-g)")
 
@@ -45,7 +47,7 @@ def main():
     for loc in LOCALES:
         T = S[loc]
         menu = "".join(f'<a href="/mark2rich/{l}/" lang="{HTML_LANG[l]}" hreflang="{HTML_LANG[l]}" data-loc="{l}"'
-                       f'{" aria-current=\"true\"" if l == loc else ""}>{LANG_NAME[l]}</a>' for l in LOCALES)
+                       f'{" aria-current=\"true\"" if l == loc else ""}>{FLAGS[l]}{LANG_NAME[l]}</a>' for l in LOCALES)
         facts = "".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in T["facts"])
         ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "mark2rich",
               "url": f"{URL}/{loc}/", "description": T["desc"], "inLanguage": HTML_LANG[loc],
@@ -53,7 +55,7 @@ def main():
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
               "publisher": {"@type": "Organization", "name": "Lihai La LLC", "url": "https://lihaila.com/"}}
         vals = dict(ver, html_lang=HTML_LANG[loc], loc=loc, site_loc=loc, hreflang=hreflang, logo=LOGO,
-                    lang_code=LANG_CODE[loc], lang_menu=menu, facts=facts,
+                    flag=FLAGS[loc], social=SOCIAL, lang_menu=menu, facts=facts,
                     ldjson=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                     i18n_json=json.dumps(dict({k: T[k] for k in CLIENT_KEYS}, samples=[S[l]["sample"] for l in LOCALES]), ensure_ascii=False).replace("</", "<\\/"))
         page = tpl

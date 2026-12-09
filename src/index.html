@@ -14,38 +14,41 @@
 <meta property="og:url" content="https://lihaila.com/mark2rich/{{loc}}/">
 <meta property="og:image" content="https://lihaila.com/mark2rich/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="/mark2rich/assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/mark2rich/assets/icon-180.png">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* light unless chosen with the toggle (the lihaila.com rule, shared key lh-theme) */var t='light';try{t=localStorage.getItem('lh-theme')||t}catch(e){}document.documentElement.dataset.theme=t</script>
 <link rel="stylesheet" href="/mark2rich/assets/style.css?v={{v_css}}">
 <script defer src="/lh.js" data-website-id="c4d55362-095a-4d35-87e4-b20f66ed7f65"></script>
 <script type="application/ld+json">{{ldjson}}</script>
 </head>
 <body data-view="edit" data-mode="md">
-<header class="top">
-  <a class="brand" href="/mark2rich/{{loc}}/" aria-label="mark2rich">
-    {{logo}}
-    <span class="name">mark<b>2</b>rich</span>
-  </a>
+<a class="skip-link" href="#main">{{skip}}</a>
+<header class="site-header">
+  <nav class="nav container" aria-label="Lihai La">
+    <a class="brand" href="/{{loc}}/" title="Lihai La"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="3.2" height="12" rx=".7"/><rect x="4" y="11.8" width="9" height="3.2" rx=".7"/><rect x="16.8" y="9" width="3.2" height="12" rx=".7"/><rect x="11" y="9" width="9" height="3.2" rx=".7"/></svg><span>Lihai La</span></a>
+    <a class="product-name" href="/mark2rich/{{loc}}/"><svg class="m2rmark" viewBox="0 0 24 24" aria-hidden="true"><rect class="mh" x="3.5" y="4" width="12" height="3.4" rx="1.7"/><circle class="mb" cx="5.2" cy="12" r="1.7"/><rect class="ml" x="8.6" y="10.6" width="11.9" height="2.8" rx="1.4"/><circle class="mb" cx="5.2" cy="18" r="1.7"/><rect class="ml" x="8.6" y="16.6" width="7.4" height="2.8" rx="1.4"/></svg><span>mark<b>2</b>rich</span></a>
+    <div class="dropdown lang-pick">
+      <button id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{{lang_label}}" title="{{lang_label}}">{{flag}}</button>
+      <div id="langMenu" class="dropdown-menu" hidden>{{lang_menu}}</div>
+    </div>
+    <button class="theme-toggle" id="theme" type="button" aria-label="{{theme}}" title="{{theme}}">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </nav>
+</header>
+<div class="toolbar container">
   <p class="tagline">{{tagline}}</p>
   <div class="mode" role="group" aria-label="{{mode_label}}">
     <button data-mode="md" aria-pressed="true">{{mode_md}}</button>
     <button id="swap" class="swap" title="{{swap_hint}}" aria-label="{{swap_hint}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12m0 0-3.5-3.5M19 7l-3.5 3.5M17 17H5m0 0 3.5 3.5M5 17l3.5-3.5"/></svg></button>
     <button data-mode="rich" aria-pressed="false">{{mode_rich}}</button>
   </div>
-  <nav class="links">
-    <div class="lang-wrap">
-      <button id="lang" class="ghost" aria-haspopup="true" aria-expanded="false" title="{{lang_label}}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/></svg>
-        <span>{{lang_code}}</span>
-      </button>
-      <div id="langMenu" class="menu" hidden>{{lang_menu}}</div>
-    </div>
-  </nav>
-</header>
+</div>
 
-<main>
+<main id="main">
   <h1 class="sr">{{h1}}</h1>
   <div class="tabs" role="tablist">
     <button data-tab="edit" role="tab" aria-selected="true"><span class="m-md">{{markdown}}</span><span class="m-rich">{{richtext_in}}</span></button>
@@ -111,15 +114,42 @@
   </section>
 </main>
 
-<section class="about">
+<section class="about container" id="why">
   <h2>{{why_h}}</h2>
   <ul class="facts">{{facts}}</ul>
-  <p class="works">{{works}}</p>
+  <p class="works">{{works}} {{private}}</p>
 </section>
 
-<footer class="bottom">
-  <span>{{private}}</span>
-  <span><a href="/{{site_loc}}/">Lihai La</a> · <a href="/{{site_loc}}/privacy">{{privacy}}</a> · <a href="/{{site_loc}}/terms">{{terms}}</a></span>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="3.2" height="12" rx=".7"/><rect x="4" y="11.8" width="9" height="3.2" rx=".7"/><rect x="16.8" y="9" width="3.2" height="12" rx=".7"/><rect x="11" y="9" width="9" height="3.2" rx=".7"/></svg><span>Lihai La</span></div>
+        <p>{{blurb}}</p>
+      </div>
+      <div class="footer-col">
+        <h4>mark2rich</h4>
+        <a href="/mark2rich/{{loc}}/" data-go="md">{{mode_md}}</a>
+        <a href="/mark2rich/{{loc}}/#to-md" data-go="rich">{{mode_rich}}</a>
+        <a href="#why">{{why_h}}</a>
+      </div>
+      <div class="footer-col">
+        <h4>{{company}}</h4>
+        <a href="/geo/{{loc}}/">{{kitegeo}}</a>
+        <a href="/models/{{loc}}/">{{pickwise}}</a>
+        <a href="/{{loc}}/about">{{about}}</a>
+        <a href="/{{loc}}/privacy">{{privacy}}</a>
+        <a href="/{{loc}}/terms">{{terms}}</a>
+      </div>
+      <div class="footer-col">
+        <h4>{{contact}}</h4>
+        <a href="mailto:contact@lihaila.com">contact@lihaila.com</a>
+        <a href="tel:+16462104451">(646) 210-4451</a>
+{{social}}
+      </div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2026 Lihai La LLC. {{rights}}</span><span>{{location}}</span></div>
+  </div>
 </footer>
 
 <div id="drop" class="drop" hidden><div>{{drop}}</div></div>

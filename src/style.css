@@ -20,8 +20,41 @@
   --shadow-2: 0 4px 6px -2px rgba(20,20,26,.06), 0 12px 24px -6px rgba(20,20,26,.09);
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --accent-text: #ffffff;
+  /* the previews are "paper": pasted rich text carries light-page colours, so it is shown on light paper in both themes */
+  --paper: #ffffff;
+  --paper-ink: #141413;
   color-scheme: light;
 }
+/* Dark theme: same tokens as lihaila.com and the other web apps; only when chosen with the toggle (key lh-theme). */
+:root[data-theme="dark"] {
+  --bg: #1a1918; --card: #242320; --sunken: #141413;
+  --ink: #f0eee6; --muted: #b0aea5; --faint: #85837b;
+  --line: #33312c; --line-2: #46433c;
+  --accent: #d97757; --accent-deep: #e48a6c; --accent-soft: #3a2820; --accent-text: #141413;
+  --pine: #7bc4ae; --ok: #9cbf7a;
+  --paper: #242320; --paper-ink: #f0eee6;
+  --shadow: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-2: 0 4px 6px -2px rgba(0,0,0,.4), 0 12px 24px -6px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+/* Dark previews: the copied HTML keeps its light-page inline colours (it is pasted into editors);
+   only its look on screen is adapted here, which needs !important to beat the inline styles. */
+:root[data-theme="dark"] .out pre, :root[data-theme="dark"] .out code { background: #1a1918 !important; border-color: #46433c !important; color: #f0eee6 !important; }
+:root[data-theme="dark"] .out pre code { background: none !important; border: 0 !important; }
+:root[data-theme="dark"] .out th { background: #2e2c29 !important; }
+:root[data-theme="dark"] .out th, :root[data-theme="dark"] .out td { border-color: #46433c !important; }
+:root[data-theme="dark"] .out blockquote { border-left-color: #46433c !important; }
+:root[data-theme="dark"] .out hr { border-top-color: #46433c !important; }
+:root[data-theme="dark"] .out a { color: #8ab4f8 !important; }
+:root[data-theme="dark"] .out p[style*="text-align:center"] { color: #85837b !important; }
+:root[data-theme="dark"] .drop { background: rgba(26, 25, 24, .85); }
+.theme-toggle { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; padding: 0; cursor: pointer; color: var(--muted); background: none; border: 0; border-radius: 9px; }
+.theme-toggle:hover { color: var(--ink); background: var(--sunken); }
+.theme-toggle svg { width: 17px; height: 17px; grid-area: 1 / 1; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
@@ -36,28 +69,35 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 a { color: inherit; }
 
-/* ---------- header ---------- */
-.top {
-  max-width: 1360px; margin: 0 auto; padding: 18px 24px 10px;
-  display: flex; align-items: center; gap: 18px;
+/* ---------- header (same as the other lihaila.com web apps) ---------- */
+.container { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: 24px; }
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--card); padding: 8px 12px; border-radius: 8px; }
+.skip-link:focus { left: 8px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; gap: 14px; height: 62px; }
+.site-header .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; letter-spacing: -0.02em; color: var(--ink); }
+.logo { width: 24px; height: 24px; fill: var(--accent); stroke: none; flex: none; }
+.product-name { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 650; color: var(--ink); margin-right: auto; letter-spacing: -0.02em; padding-left: 14px; border-left: 1px solid var(--line-2); }
+.product-name b { color: var(--accent); font-weight: 800; }
+.m2rmark { width: 22px; height: 22px; flex: none; stroke: none; }
+.m2rmark .mh, .m2rmark .mb { fill: var(--accent); }
+.m2rmark .ml { fill: color-mix(in srgb, var(--accent) 55%, var(--bg)); }
+.dropdown { position: relative; }
+.dropdown-menu[hidden] { display: none; }
+.dropdown-menu {
+  position: absolute; top: calc(100% + 7px); right: 0; min-width: 172px; z-index: 60;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-2); padding: 6px; display: grid; gap: 1px;
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand .logo { width: 34px; height: 34px; border-radius: 9px; box-shadow: var(--shadow); stroke: none; }
-.brand .name { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
-.brand .name b {
-  color: var(--accent); font-weight: 800;
-}
-.tagline { margin: 0; color: var(--muted); font-size: 14px; flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.links { display: flex; align-items: center; gap: 6px; }
-@media (max-width: 1180px) { .tagline { display: none; } .outp .bar .title { display: none; } }
-.lang-wrap { position: relative; }
-.menu {
-  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 150px;
-  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: var(--shadow-2);
-}
-.menu a { display: block; padding: 7px 10px; border-radius: 8px; text-decoration: none; font-size: 14px; }
-.menu a:hover { background: var(--sunken); }
-.menu a[aria-current] { color: var(--accent); font-weight: 600; }
+.dropdown-menu a { padding: 9px 12px; border-radius: 8px; font-size: .9rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.dropdown-menu a:hover { background: var(--sunken); }
+.dropdown-menu a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+.flag { stroke: none; display: block; width: 22px; height: 15px; border-radius: 2.5px; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
+.lang-pick > button { padding: 0; width: 34px; height: 34px; display: grid; place-items: center; background: none; border: 1px solid transparent; border-radius: 9px; cursor: pointer; }
+.lang-pick > button:hover { background: var(--sunken); border-color: var(--line); }
+
+/* the app's own row under the header: what it does + which direction */
+.toolbar { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 12px; }
+.tagline { margin: 0; color: var(--muted); font-size: 14px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- buttons ---------- */
 .ghost, .primary, .seg button {
@@ -65,11 +105,11 @@ a { color: inherit; }
   height: 34px; padding: 0 11px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--muted);
   transition: background .15s, color .15s, border-color .15s, transform .1s;
 }
-.ghost:hover { background: #fff; border-color: var(--line); color: var(--ink); }
+.ghost:hover { background: var(--card); border-color: var(--line); color: var(--ink); }
 .ghost.icon { padding: 0; width: 34px; justify-content: center; }
 .ghost:active, .primary:active { transform: translateY(1px); }
 .primary {
-  height: 40px; padding: 0 18px; border-radius: 11px; color: #fff; font-weight: 600; font-size: 14.5px;
+  height: 40px; padding: 0 18px; border-radius: 11px; color: var(--accent-text); font-weight: 600; font-size: 14.5px;
   background: var(--accent);
   box-shadow: var(--shadow);
 }
@@ -86,13 +126,13 @@ a { color: inherit; }
 .seg { align-items: center; }
 .seg-label { padding: 0 6px 0 7px; font-size: 12px; color: var(--faint); white-space: nowrap; }
 .seg button:hover { color: var(--ink); }
-.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
 
 /* ---------- workspace ---------- */
 main {
-  max-width: 1360px; margin: 0 auto; padding: 8px 24px 24px;
+  max-width: 1360px; margin: 0 auto; padding: 0 24px 8px;
   display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
-  height: calc(100vh - 72px); min-height: 560px;
+  height: calc(100vh - 128px); min-height: 520px;
 }
 .tabs { display: none; }
 .pane {
@@ -111,8 +151,8 @@ main {
 #md::placeholder { color: var(--faint); }
 .foot { display: flex; justify-content: space-between; gap: 10px; padding: 8px 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); }
 
-.paper { flex: 1; overflow: auto; position: relative; background: #fff; }
-.out { padding: 22px 28px 40px; color: var(--ink); max-width: 760px; overflow-wrap: anywhere; }
+.paper { flex: 1; overflow: auto; position: relative; background: var(--paper); color: var(--paper-ink); }
+.out { padding: 22px 28px 40px; color: var(--paper-ink); max-width: 760px; overflow-wrap: anywhere; }
 .out img { max-width: 100%; }
 .pane { position: relative; }
 .empty-note { display: none; position: absolute; left: 0; right: 0; top: 57px; bottom: 61px; margin: 0; place-items: center; color: var(--faint); font-size: 14px; text-align: center; padding: 20px; pointer-events: none; }
@@ -121,7 +161,7 @@ body.empty .empty-note { display: grid; }
 /* ---------- direction ---------- */
 body[data-mode="md"] .m-rich, body[data-mode="rich"] .m-md { display: none !important; }
 .mode {
-  display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin-left: auto;
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px; flex: none;
   background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
 }
 .mode button { border: 0; background: none; height: 30px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
@@ -132,9 +172,9 @@ body[data-mode="md"] .m-rich, body[data-mode="rich"] .m-md { display: none !impo
 .mode .swap svg { width: 16px; height: 16px; }
 
 #rich {
-  flex: 1; overflow: auto; outline: 0; padding: 20px 24px 40px; max-width: none; font-size: 15px; line-height: 1.65;
+  flex: 1; overflow: auto; outline: 0; padding: 20px 24px 40px; max-width: none; font-size: 15px; line-height: 1.65; background: var(--paper); color: var(--paper-ink);
 }
-#rich.blank::before { content: attr(data-placeholder); color: var(--faint); pointer-events: none; }
+#rich.blank::before { content: attr(data-placeholder); color: #87867f; pointer-events: none; }
 #rich :first-child { margin-top: 0; }
 #mdOut {
   flex: 1; width: 100%; border: 0; outline: 0; resize: none; padding: 18px 20px; background: var(--bg);
@@ -143,19 +183,28 @@ body[data-mode="md"] .m-rich, body[data-mode="rich"] .m-md { display: none !impo
 .actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 10px; border-top: 1px solid var(--line); background: var(--bg); }
 
 /* ---------- about ---------- */
-.about { max-width: 1360px; margin: 0 auto; padding: 18px 24px 8px; }
+.about { padding-top: 26px; padding-bottom: 10px; }
 .about h2 { font-size: 17px; margin: 0 0 14px; letter-spacing: -.01em; }
 .facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .facts li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; color: var(--muted); }
 .facts li b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
 .works { color: var(--muted); font-size: 13.5px; margin: 16px 0 0; }
 
-.bottom {
-  max-width: 1360px; margin: 0 auto; padding: 22px 24px 30px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  font-size: 12.5px; color: var(--faint);
-}
-.bottom a { text-decoration: none; }
-.bottom a:hover { color: var(--ink); }
+/* ---------- footer (same as the other lihaila.com web apps) ---------- */
+.site-footer { border-top: 1px solid var(--line); background: var(--sunken); padding: 46px 0 28px; margin-top: 40px; font-size: 15px; }
+.footer-grid { display: grid; grid-template-columns: 1.7fr repeat(3, 1fr); gap: 32px; }
+.footer-brand { display: flex; align-items: center; gap: 9px; font-weight: 640; margin-bottom: 9px; }
+.footer-col p { color: var(--muted); font-size: .88rem; max-width: 34ch; margin: 0; }
+.footer-col h4 { margin: 0 0 12px; font-size: .76rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; color: var(--faint); }
+.footer-col a { display: block; color: var(--muted); text-decoration: none; font-size: .89rem; padding: 3px 0; }
+.footer-col a:hover { color: var(--ink); }
+.social-links { display: flex; gap: 8px; }
+.social-links a { padding: 0; }
+.social-links svg { width: 17px; height: 17px; fill: var(--muted); stroke: none; transition: fill .15s; }
+.social-links a:hover svg { fill: var(--ink); }
+.footer-bottom { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; color: var(--faint); font-size: .84rem; }
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
 
 /* ---------- overlays ---------- */
 .drop {
@@ -169,7 +218,7 @@ body[data-mode="md"] .m-rich, body[data-mode="rich"] .m-md { display: none !impo
 }
 .toast {
   position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 60;
-  background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 10px; font-size: 13.5px; box-shadow: var(--shadow);
+  background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 13.5px; box-shadow: var(--shadow);
   animation: rise .2s ease-out;
 }
 .toast.warn { background: #b23b3b; }
@@ -177,15 +226,15 @@ body[data-mode="md"] .m-rich, body[data-mode="rich"] .m-md { display: none !impo
 
 /* ---------- small screens ---------- */
 @media (max-width: 900px) {
+  .container { padding-inline: 16px; }
   .tagline { display: none; }
-  .top { padding: 14px 16px 6px; justify-content: space-between; flex-wrap: wrap; row-gap: 10px; }
-  .mode { order: 3; width: 100%; margin: 0; }
+  .toolbar { padding-top: 10px; padding-bottom: 10px; }
+  .mode { width: 100%; }
   .mode button[data-mode] { flex: 1; padding: 0 6px; font-size: 12.5px; }
-  main { height: calc(100svh - 108px) !important; }
-  main { display: flex; flex-direction: column; padding: 6px 16px 16px; height: calc(100svh - 64px); }
-  .tabs { display: flex; gap: 4px; padding: 3px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
-  .tabs button { flex: 1; height: 34px; border: 0; background: none; border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--muted); }
-  .tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
+  main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 12px; height: calc(100svh - 62px - 56px); min-height: 480px; }
+  .tabs { display: flex; gap: 4px; padding: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .tabs button { flex: 1; height: 32px; border: 0; background: none; border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--muted); }
+  .tabs button[aria-selected="true"] { background: var(--sunken); color: var(--ink); }
   .pane { flex: 1; }
   body[data-view="edit"] .outp, body[data-view="preview"] .in { display: none; }
   .foot .hint { display: none; }
@@ -193,5 +242,9 @@ body[data-mode="md"] .m-rich, body[data-mode="rich"] .m-md { display: none !impo
   .bar { padding-left: 14px; }
   .bar .title { display: none; }
   .tools { justify-content: flex-start; flex: 1; }
-  .about, .bottom { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 640px) {
+  .nav { gap: 8px; }
+  .site-header .brand span { display: none; }
+  .product-name { padding-left: 10px; }
 }
