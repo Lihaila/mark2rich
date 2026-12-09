@@ -9,6 +9,9 @@
   const md = $("#md"), out = $("#out"), rich = $("#rich"), mdOut = $("#mdOut");
   const drop = $("#drop"), file = $("#file"), toast = $("#toast"), body = document.body;
   const KEY = "m2r.md", RKEY = "m2r.rich", OPT = "m2r.opts", MODE = "m2r.mode";
+  // "Still the untouched example" flags, one per box. An example follows the page language;
+  // anything the user typed, pasted or opened is kept as is in every language.
+  const EX = { md: "m2r.md.ex", rich: "m2r.rich.ex" };
   const safeJSON = (s) => { try { return JSON.parse(s) || {}; } catch { return {}; } };
   const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* quota or private mode */ } };
 
@@ -57,8 +60,9 @@
   let timer;
   const later = () => { clearTimeout(timer); timer = setTimeout(() => { update(); save(); }, 120); };
   const save = () => mode === "md" ? store(KEY, md.value) : store(RKEY, rich.innerHTML.length < 2e6 ? rich.innerHTML : null);
-  md.addEventListener("input", later);
-  rich.addEventListener("input", later);
+  md.addEventListener("input", () => { store(EX.md, null); later(); });
+  rich.addEventListener("input", () => { store(EX.rich, null); later(); });
+  const sampleRich = (t) => Mark2rich.render(t, { font: "keep" }).innerHTML;
   // Tab indents inside the Markdown editor instead of leaving it.
   md.addEventListener("keydown", (e) => {
     if (e.key !== "Tab" || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -78,13 +82,15 @@
     if (!document.execCommand("insertHTML", false, html)) rich.insertAdjacentHTML("beforeend", html);
     later();
   }
-  function setRich(html) {
+  function setRich(html, isExample) {
+    store(EX.rich, isExample ? "1" : null);
     rich.innerHTML = DOMPurify.sanitize(html, { FORBID_TAGS: ["style", "script", "meta", "link", "title", "form"] });
     rich.scrollTop = 0;
     store(RKEY, rich.innerHTML);
     update();
   }
-  function setText(txt) {
+  function setText(txt, isExample) {
+    store(EX.md, isExample ? "1" : null);
     md.value = txt;
     md.focus();
     md.setSelectionRange(0, 0);
@@ -97,8 +103,17 @@
   function setMode(m, carry) {
     if (carry && m !== mode) {
       // take the current result across so a round trip is one click
-      if (m === "rich" && md.value.trim()) setRichSilently(Mark2rich.render(md.value, { font: "keep" }).innerHTML);
-      if (m === "md" && mdOut.value.trim()) { md.value = mdOut.value; store(KEY, md.value); }
+      // an untouched example arrives as this language's example, not a converted copy
+      if (m === "rich" && md.value.trim()) {
+        const ex = localStorage.getItem(EX.md) === "1";
+        setRichSilently(ex ? sampleRich(T.sample) : Mark2rich.render(md.value, { font: "keep" }).innerHTML, ex);
+      }
+      if (m === "md" && mdOut.value.trim()) {
+        const ex = localStorage.getItem(EX.rich) === "1";
+        md.value = ex ? T.sample : mdOut.value;
+        store(KEY, md.value);
+        store(EX.md, ex ? "1" : null);
+      }
     }
     mode = m;
     body.dataset.mode = m;
@@ -109,7 +124,8 @@
     history.replaceState(null, "", m === "rich" ? "#to-md" : location.pathname + location.search);
     update();
   }
-  function setRichSilently(html) {
+  function setRichSilently(html, isExample) {
+    store(EX.rich, isExample ? "1" : null);
     rich.innerHTML = DOMPurify.sanitize(html);
     store(RKEY, rich.innerHTML);
   }
@@ -172,11 +188,11 @@
   });
 
   $("#sample").addEventListener("click", () => {
-    mode === "md" ? setText(T.sample) : setRich(Mark2rich.render(T.sample, { font: "keep" }).innerHTML);
+    mode === "md" ? setText(T.sample, true) : setRich(sampleRich(T.sample), true);
   });
   $("#clear").addEventListener("click", () => {
-    if (mode === "md") { md.value = ""; store(KEY, null); md.focus(); }
-    else { rich.innerHTML = ""; store(RKEY, null); rich.focus(); }
+    if (mode === "md") { md.value = ""; store(KEY, null); store(EX.md, null); md.focus(); }
+    else { rich.innerHTML = ""; store(RKEY, null); store(EX.rich, null); rich.focus(); }
     update();
   });
 
@@ -283,24 +299,22 @@
     if (mode === "rich") { e.preventDefault(); location.href = a.href + "#to-md"; }
   }));
 
-  // The browser keeps one saved text for every language page. If it is still an untouched example
-  // (in any language, including the older one with ":bug:"), show this page's example instead.
+  // The browser keeps one saved text for every language page. An untouched example (flagged, or
+  // saved before the flags existed and equal to some language's example) shows in this page's language.
   const norm = (t) => (t || "").replace(/ :bug:/g, " 🐛").trim();
-  const samples = T.samples.map(norm);
   const savedMd = localStorage.getItem(KEY);
-  md.value = savedMd == null || samples.includes(norm(savedMd)) ? T.sample : savedMd;
-  const sampleRich = (t) => Mark2rich.render(t, { font: "keep" }).innerHTML;
+  const mdIsExample = savedMd == null || localStorage.getItem(EX.md) === "1" || T.samples.map(norm).includes(norm(savedMd));
+  md.value = mdIsExample ? T.sample : savedMd;
+  store(EX.md, mdIsExample ? "1" : null);
   const savedRich = localStorage.getItem(RKEY);
-  let richIsSample = !savedRich;
-  if (savedRich) {
+  let richIsExample = savedRich == null || localStorage.getItem(EX.rich) === "1";
+  if (!richIsExample) {
     const probe = document.createElement("div");
     probe.innerHTML = DOMPurify.sanitize(savedRich);
     const clean = probe.innerHTML;
-    richIsSample = T.samples.some((t) => {
-      probe.innerHTML = sampleRich(t);
-      return probe.innerHTML === clean;
-    });
+    richIsExample = T.samples.some((t) => { probe.innerHTML = sampleRich(t); return probe.innerHTML === clean; });
   }
-  rich.innerHTML = richIsSample ? sampleRich(T.sample) : DOMPurify.sanitize(savedRich);
+  rich.innerHTML = richIsExample ? sampleRich(T.sample) : DOMPurify.sanitize(savedRich);
+  store(EX.rich, richIsExample ? "1" : null);
   setMode(mode, false);
 })();
