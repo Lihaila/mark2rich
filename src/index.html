@@ -83,14 +83,16 @@
     <div class="bar">
       <span class="title"><span class="m-md">{{richtext}}</span><span class="m-rich">{{markdown}}</span></span>
       <div class="tools m-md">
-        <div class="seg" data-opt="font" role="group" aria-label="{{font}}" title="{{font}}">
+        <div class="seg" data-opt="font" role="group" aria-label="{{font}}">
+          <span class="seg-label">{{font}}</span>
           <button data-v="keep" title="{{font_keep_hint}}">{{font_keep}}</button>
           <button data-v="sans">{{font_sans}}</button>
           <button data-v="serif">{{font_serif}}</button>
         </div>
-        <div class="seg" data-opt="divider" role="group" aria-label="{{divider}}" title="{{divider}}">
-          <button data-v="line" title="{{div_line_hint}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
-          <button data-v="text" title="{{div_text_hint}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3M10.5 12h3M17 12h3"/></svg></button>
+        <div class="seg" data-opt="divider" role="group" aria-label="{{divider}}">
+          <span class="seg-label">{{divider}}</span>
+          <button data-v="line" title="{{div_line_hint}}">{{div_line}}</button>
+          <button data-v="text" title="{{div_text_hint}}">{{div_text}}</button>
         </div>
       </div>
     </div>

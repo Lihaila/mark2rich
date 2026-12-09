@@ -18,7 +18,7 @@ Here's where things stand. **Bold**, *italic*, ~~struck~~, `inline code` and [a 
 - Signups up **18%** week over week
   - Mostly from organic search
   - Referral traffic is flat
-- Fixed 12 bugs :bug:
+- Fixed 12 bugs 🐛
 
 ## Next steps
 
@@ -55,7 +55,7 @@ const greet = (name) => `Hello, ${name}!`;
 - 注册量环比增长**18%**
   - 主要来自自然搜索
   - 推荐流量持平
-- 修复了12个问题 :bug:
+- 修复了12个问题 🐛
 
 ## 下一步
 
@@ -92,7 +92,7 @@ const greet = (name) => `你好，${name}！`;
 - 登録数が前週比 **18%** 増
   - 主に自然検索から
   - 紹介経由は横ばい
-- 不具合を 12 件修正 :bug:
+- 不具合を 12 件修正 🐛
 
 ## 次のステップ
 
@@ -129,7 +129,7 @@ const greet = (name) => `こんにちは、${name}さん！`;
 - 가입자 전주 대비 **18%** 증가
   - 대부분 자연 검색 유입
   - 추천 유입은 보합
-- 버그 12건 수정 :bug:
+- 버그 12건 수정 🐛
 
 ## 다음 단계
 
@@ -170,7 +170,7 @@ S = {
     clear="Clear", placeholder="Paste or type Markdown here, or drop a .md file…",
     drop_hint="Drop a .md file anywhere", drop="Drop your Markdown file",
     font="Font", font_keep="Editor's", font_keep_hint="Keep the font of the editor you paste into", font_sans="Sans", font_serif="Serif",
-    divider="Divider", div_line_hint="Dividers as a real line", div_text_hint="Dividers as ──── text (for editors that drop lines, like Slack or LinkedIn)",
+    divider="Divider", div_line="Line", div_text="Text", div_line_hint="Dividers as a real line", div_text_hint="Dividers as ──── text (for editors that drop lines, like Slack or LinkedIn)",
     empty="Your formatted text will appear here.",
     copy="Copy rich text", copy_hint="Copy as rich text (⌘/Ctrl + Shift + C)", copy_text="Plain text", copy_text_hint="Copy a tidy plain-text version",
     download="Download as HTML",
@@ -197,7 +197,7 @@ S = {
     clear="清空", placeholder="在这里粘贴或输入Markdown，也可以拖入.md文件…",
     drop_hint="可把.md文件拖到页面任意位置", drop="松手即可打开Markdown文件",
     font="字体", font_keep="随编辑器", font_keep_hint="沿用你粘贴到的编辑器的字体", font_sans="无衬线", font_serif="衬线",
-    divider="分割线", div_line_hint="分割线用真实的线", div_text_hint="分割线用────文字（适合会丢掉分割线的编辑器）",
+    divider="分割线", div_line="实线", div_text="文字", div_line_hint="分割线用真实的线", div_text_hint="分割线用────文字（适合会丢掉分割线的编辑器）",
     empty="排好版的内容会显示在这里。",
     copy="复制富文本", copy_hint="复制为富文本（⌘/Ctrl+Shift+C）", copy_text="纯文本", copy_text_hint="复制整理好的纯文本",
     download="下载为HTML",
@@ -224,7 +224,7 @@ S = {
     clear="クリア", placeholder="ここに Markdown を貼り付けるか入力、または .md ファイルをドロップ…",
     drop_hint=".md ファイルをどこにでもドロップ", drop="Markdown ファイルをドロップ",
     font="フォント", font_keep="貼り付け先", font_keep_hint="貼り付け先エディタのフォントを使う", font_sans="ゴシック", font_serif="明朝",
-    divider="区切り線", div_line_hint="区切り線を実線で", div_text_hint="区切り線を ──── の文字で（線が消えるエディタ向け）",
+    divider="区切り線", div_line="線", div_text="文字", div_line_hint="区切り線を実線で", div_text_hint="区切り線を ──── の文字で（線が消えるエディタ向け）",
     empty="整形されたテキストがここに表示されます。",
     copy="リッチテキストをコピー", copy_hint="リッチテキストとしてコピー（⌘/Ctrl + Shift + C）", copy_text="プレーンテキスト", copy_text_hint="整えたプレーンテキストをコピー",
     download="HTML でダウンロード",
@@ -251,7 +251,7 @@ S = {
     clear="지우기", placeholder="여기에 마크다운을 붙여 넣거나 입력하세요. .md 파일을 끌어다 놓아도 됩니다…",
     drop_hint=".md 파일을 아무 곳에나 끌어다 놓기", drop="마크다운 파일을 놓으세요",
     font="글꼴", font_keep="편집기 글꼴", font_keep_hint="붙여 넣는 편집기의 글꼴 사용", font_sans="고딕", font_serif="명조",
-    divider="구분선", div_line_hint="구분선을 실선으로", div_text_hint="구분선을 ──── 문자로 (선이 사라지는 편집기용)",
+    divider="구분선", div_line="선", div_text="문자", div_line_hint="구분선을 실선으로", div_text_hint="구분선을 ──── 문자로 (선이 사라지는 편집기용)",
     empty="서식이 적용된 텍스트가 여기에 표시됩니다.",
     copy="서식 있는 텍스트 복사", copy_hint="서식 있는 텍스트로 복사 (⌘/Ctrl + Shift + C)", copy_text="일반 텍스트", copy_text_hint="정리된 일반 텍스트 복사",
     download="HTML로 다운로드",

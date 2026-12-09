@@ -49,7 +49,7 @@ a { color: inherit; }
 }
 .tagline { margin: 0; color: var(--muted); font-size: 14px; flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .links { display: flex; align-items: center; gap: 6px; }
-@media (max-width: 1180px) { .tagline { display: none; } }
+@media (max-width: 1180px) { .tagline { display: none; } .outp .bar .title { display: none; } }
 .lang-wrap { position: relative; }
 .menu {
   position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 150px;
@@ -83,6 +83,8 @@ a { color: inherit; }
 .seg { display: inline-flex; padding: 3px; background: var(--sunken); border: 1px solid var(--line); border-radius: 10px; }
 .seg button { height: 26px; padding: 0 9px; border-radius: 7px; font-size: 12.5px; }
 .seg button svg { width: 16px; height: 16px; }
+.seg { align-items: center; }
+.seg-label { padding: 0 6px 0 7px; font-size: 12px; color: var(--faint); white-space: nowrap; }
 .seg button:hover { color: var(--ink); }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
 
