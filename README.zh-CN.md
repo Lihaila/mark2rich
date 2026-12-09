@@ -6,7 +6,7 @@
 
 **Markdown与富文本互转，粘到哪里都不走样。**
 
-在线使用：**https://lihaila.com/mark2rich/cn/**（简体中文、English、日本語、한국어）。免费，无需注册。
+在线使用：**https://lihaila.com/mark2rich/cn/**（简体中文、English、日本語、한국어）。免费开源，无需注册。
 
 从ChatGPT、Claude、GitHub或笔记里复制出来的文字，很多是Markdown。直接粘到Word、飞书、语雀、公众号、Google Docs或Notion里，常常满屏都是`**星号**`和`#`号，项目符号乱掉、待办框消失、分割线不见。mark2rich把它转成在任何编辑器里都不走样的富文本，也能把富文本转回干净的Markdown。
 
@@ -52,6 +52,10 @@ cd dist && python3 -m http.server 8000
 - [Turndown](https://github.com/mixmark-io/turndown) 7.2.5（MIT）
 
 各自的许可证在`src/vendor/`里。
+
+## 许可证
+
+[MIT](LICENSE) © 2026 Lihai La LLC。内置的第三方库沿用各自的许可证。
 
 ---
 

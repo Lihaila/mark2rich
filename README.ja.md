@@ -6,7 +6,7 @@
 
 **Markdown とリッチテキストを相互変換。どこに貼っても崩れません。**
 
-今すぐ使う：**https://lihaila.com/mark2rich/jp/**（日本語、English、简体中文、한국어）。無料、登録不要。
+今すぐ使う：**https://lihaila.com/mark2rich/jp/**（日本語、English、简体中文、한국어）。無料・オープンソース、登録不要。
 
 ChatGPT、Claude、GitHub、メモからコピーした文章の多くは Markdown です。そのまま Google ドキュメント、Word、Gmail、Notion、Slack に貼ると、`**アスタリスク**` や `#` が残ったり、箇条書きが崩れたり、チェックボックスや区切り線が消えたりします。mark2rich は、どのエディタでも崩れないリッチテキストに変換し、リッチテキストからきれいな Markdown にも戻せます。
 
@@ -52,6 +52,10 @@ Inter フォントは lihaila.com の `/fonts/` から読み込むため、ロ�
 - [Turndown](https://github.com/mixmark-io/turndown) 7.2.5（MIT）
 
 各ライセンスは `src/vendor/` にあります。
+
+## ライセンス
+
+[MIT](LICENSE) © 2026 Lihai La LLC。同梱のライブラリはそれぞれのライセンスに従います。
 
 ---
 

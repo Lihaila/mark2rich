@@ -6,7 +6,7 @@
 
 **Markdown to clean rich text, and back. Paste it anywhere.**
 
-Try it: **https://lihaila.com/mark2rich/** (English, 简体中文, 日本語, 한국어). Free, no sign-up.
+Try it: **https://lihaila.com/mark2rich/** (English, 简体中文, 日本語, 한국어). Free and open source, no sign-up.
 
 Text from ChatGPT, Claude, GitHub or your notes is often Markdown. Pasted into Google Docs, Word, Gmail, Notion or Slack, it arrives as `**stars**` and `#` signs, or with broken bullets, missing checkboxes and lost dividers. mark2rich converts it into rich text that keeps its format in any editor, and converts rich text back into clean Markdown.
 
@@ -52,6 +52,10 @@ The page loads the Inter font from `/fonts/` on lihaila.com. Locally it falls ba
 - [Turndown](https://github.com/mixmark-io/turndown) 7.2.5 (MIT)
 
 Their licenses are in `src/vendor/`.
+
+## License
+
+[MIT](LICENSE) © 2026 Lihai La LLC. The bundled libraries keep their own licenses.
 
 ---
 

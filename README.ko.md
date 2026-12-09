@@ -6,7 +6,7 @@
 
 **마크다운과 서식 있는 텍스트를 서로 변환. 어디에 붙여도 깨지지 않습니다.**
 
-바로 사용하기: **https://lihaila.com/mark2rich/kr/** (한국어, English, 简体中文, 日本語). 무료, 가입 불필요.
+바로 사용하기: **https://lihaila.com/mark2rich/kr/** (한국어, English, 简体中文, 日本語). 무료 오픈소스, 가입 불필요.
 
 ChatGPT, Claude, GitHub, 메모에서 복사한 글은 대부분 마크다운입니다. 그대로 Google Docs, Word, Gmail, Notion, Slack에 붙여 넣으면 `**별표**`와 `#`가 남거나, 글머리 기호가 깨지고, 체크박스와 구분선이 사라집니다. mark2rich는 어떤 편집기에서도 깨지지 않는 서식 있는 텍스트로 바꾸고, 서식 있는 텍스트를 깔끔한 마크다운으로 되돌립니다.
 
@@ -52,6 +52,10 @@ Inter 글꼴은 lihaila.com의 `/fonts/`에서 불러오므로, 로컬에서는 
 - [Turndown](https://github.com/mixmark-io/turndown) 7.2.5 (MIT)
 
 각 라이선스는 `src/vendor/`에 있습니다.
+
+## 라이선스
+
+[MIT](LICENSE) © 2026 Lihai La LLC. 포함된 라이브러리는 각자의 라이선스를 따릅니다.
 
 ---
 
