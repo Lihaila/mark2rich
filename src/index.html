@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="https://lihaila.com/mark2rich/{{loc}}/">
+{{hreflang}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lihai La">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="https://lihaila.com/mark2rich/{{loc}}/">
+<meta property="og:image" content="https://lihaila.com/mark2rich/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/mark2rich/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/mark2rich/assets/icon-180.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/mark2rich/assets/style.css?v={{v_css}}">
+<script type="application/ld+json">{{ldjson}}</script>
+</head>
+<body data-view="edit">
+<header class="top">
+  <a class="brand" href="/mark2rich/{{loc}}/" aria-label="mark2rich">
+    {{logo}}
+    <span class="name">mark<b>2</b>rich</span>
+  </a>
+  <p class="tagline">{{tagline}}</p>
+  <nav class="links">
+    <div class="lang-wrap">
+      <button id="lang" class="ghost" aria-haspopup="true" aria-expanded="false" title="{{lang_label}}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/></svg>
+        <span>{{lang_code}}</span>
+      </button>
+      <div id="langMenu" class="menu" hidden>{{lang_menu}}</div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <h1 class="sr">{{h1}}</h1>
+  <div class="tabs" role="tablist">
+    <button data-tab="edit" role="tab" aria-selected="true">{{markdown}}</button>
+    <button data-tab="preview" role="tab" aria-selected="false">{{preview_tab}}</button>
+  </div>
+
+  <section class="pane in" aria-label="{{markdown}}">
+    <div class="bar">
+      <span class="title">{{markdown}}</span>
+      <div class="tools">
+        <button id="paste" class="ghost" title="{{paste_hint}}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v.5M9.5 10.5h5M9.5 14h5M9.5 17.5h3"/></svg>
+          <span>{{paste}}</span>
+        </button>
+        <button id="open" class="ghost" title="{{open_hint}}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-6.5L9.6 5.6A2 2 0 0 0 8.1 5H6a2 2 0 0 0-2 2.5Z"/></svg>
+          <span>{{open}}</span>
+        </button>
+        <button id="sample" class="ghost" title="{{sample_hint}}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8Z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg>
+          <span>{{sample_btn}}</span>
+        </button>
+        <button id="clear" class="ghost icon" title="{{clear}}" aria-label="{{clear}}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>
+        </button>
+      </div>
+    </div>
+    <textarea id="md" spellcheck="false" autocomplete="off" placeholder="{{placeholder}}" aria-label="{{markdown}}"></textarea>
+    <input id="file" type="file" accept=".md,.markdown,.mdown,.mkd,.txt,text/markdown,text/plain" hidden>
+    <div class="foot"><span id="count"></span><span class="hint">{{drop_hint}}</span></div>
+  </section>
+
+  <section class="pane outp" aria-label="{{richtext}}">
+    <div class="bar">
+      <span class="title">{{richtext}}</span>
+      <div class="tools">
+        <div class="seg" data-opt="font" role="group" aria-label="{{font}}" title="{{font}}">
+          <button data-v="keep" title="{{font_keep_hint}}">{{font_keep}}</button>
+          <button data-v="sans">{{font_sans}}</button>
+          <button data-v="serif">{{font_serif}}</button>
+        </div>
+        <div class="seg" data-opt="divider" role="group" aria-label="{{divider}}" title="{{divider}}">
+          <button data-v="line" title="{{div_line_hint}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+          <button data-v="text" title="{{div_text_hint}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3M10.5 12h3M17 12h3"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="paper"><article id="out" class="out"></article><p class="empty-note">{{empty}}</p></div>
+    <div class="actions">
+      <button id="copyText" class="ghost" title="{{copy_text_hint}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h9M5 18h6"/></svg><span class="label">{{copy_text}}</span></button>
+      <button id="download" class="ghost icon" title="{{download}}" aria-label="{{download}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg></button>
+      <button id="copy" class="primary" title="{{copy_hint}}">
+        <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+        <svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <span class="label">{{copy}}</span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<section class="about">
+  <h2>{{why_h}}</h2>
+  <ul class="facts">{{facts}}</ul>
+  <p class="works">{{works}}</p>
+</section>
+
+<footer class="bottom">
+  <span>{{private}}</span>
+  <span><a href="/{{site_loc}}/">Lihai La</a> · <a href="/{{site_loc}}/privacy">{{privacy}}</a> · <a href="/{{site_loc}}/terms">{{terms}}</a></span>
+</footer>
+
+<div id="drop" class="drop" hidden><div>{{drop}}</div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>window.M2R_I18N = {{i18n_json}};</script>
+<script src="/mark2rich/assets/marked.js?v={{v_marked}}"></script>
+<script src="/mark2rich/assets/purify.js?v={{v_purify}}"></script>
+<script src="/mark2rich/assets/convert.js?v={{v_convert}}"></script>
+<script src="/mark2rich/assets/app.js?v={{v_app}}"></script>
+</body>
+</html>
