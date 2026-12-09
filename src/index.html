@@ -21,13 +21,18 @@
 <link rel="stylesheet" href="/mark2rich/assets/style.css?v={{v_css}}">
 <script type="application/ld+json">{{ldjson}}</script>
 </head>
-<body data-view="edit">
+<body data-view="edit" data-mode="md">
 <header class="top">
   <a class="brand" href="/mark2rich/{{loc}}/" aria-label="mark2rich">
     {{logo}}
     <span class="name">mark<b>2</b>rich</span>
   </a>
   <p class="tagline">{{tagline}}</p>
+  <div class="mode" role="group" aria-label="{{mode_label}}">
+    <button data-mode="md" aria-pressed="true">{{mode_md}}</button>
+    <button id="swap" class="swap" title="{{swap_hint}}" aria-label="{{swap_hint}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12m0 0-3.5-3.5M19 7l-3.5 3.5M17 17H5m0 0 3.5 3.5M5 17l3.5-3.5"/></svg></button>
+    <button data-mode="rich" aria-pressed="false">{{mode_rich}}</button>
+  </div>
   <nav class="links">
     <div class="lang-wrap">
       <button id="lang" class="ghost" aria-haspopup="true" aria-expanded="false" title="{{lang_label}}">
@@ -42,13 +47,13 @@
 <main>
   <h1 class="sr">{{h1}}</h1>
   <div class="tabs" role="tablist">
-    <button data-tab="edit" role="tab" aria-selected="true">{{markdown}}</button>
-    <button data-tab="preview" role="tab" aria-selected="false">{{preview_tab}}</button>
+    <button data-tab="edit" role="tab" aria-selected="true"><span class="m-md">{{markdown}}</span><span class="m-rich">{{richtext_in}}</span></button>
+    <button data-tab="preview" role="tab" aria-selected="false"><span class="m-md">{{preview_tab}}</span><span class="m-rich">{{markdown}}</span></button>
   </div>
 
-  <section class="pane in" aria-label="{{markdown}}">
+  <section class="pane in">
     <div class="bar">
-      <span class="title">{{markdown}}</span>
+      <span class="title"><span class="m-md">{{markdown}}</span><span class="m-rich">{{richtext_in}}</span></span>
       <div class="tools">
         <button id="paste" class="ghost" title="{{paste_hint}}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v.5M9.5 10.5h5M9.5 14h5M9.5 17.5h3"/></svg>
@@ -56,7 +61,7 @@
         </button>
         <button id="open" class="ghost" title="{{open_hint}}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-6.5L9.6 5.6A2 2 0 0 0 8.1 5H6a2 2 0 0 0-2 2.5Z"/></svg>
-          <span>{{open}}</span>
+          <span class="m-md">{{open}}</span><span class="m-rich">{{open_html}}</span>
         </button>
         <button id="sample" class="ghost" title="{{sample_hint}}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8Z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg>
@@ -67,15 +72,16 @@
         </button>
       </div>
     </div>
-    <textarea id="md" spellcheck="false" autocomplete="off" placeholder="{{placeholder}}" aria-label="{{markdown}}"></textarea>
-    <input id="file" type="file" accept=".md,.markdown,.mdown,.mkd,.txt,text/markdown,text/plain" hidden>
-    <div class="foot"><span id="count"></span><span class="hint">{{drop_hint}}</span></div>
+    <textarea id="md" class="m-md" spellcheck="false" autocomplete="off" placeholder="{{placeholder}}" aria-label="{{markdown}}"></textarea>
+    <div id="rich" class="m-rich out editable" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="{{richtext_in}}" data-placeholder="{{placeholder_rich}}"></div>
+    <input id="file" type="file" hidden>
+    <div class="foot"><span id="count"></span><span class="hint"><span class="m-md">{{drop_hint}}</span><span class="m-rich">{{drop_hint_rich}}</span></span></div>
   </section>
 
-  <section class="pane outp" aria-label="{{richtext}}">
+  <section class="pane outp">
     <div class="bar">
-      <span class="title">{{richtext}}</span>
-      <div class="tools">
+      <span class="title"><span class="m-md">{{richtext}}</span><span class="m-rich">{{markdown}}</span></span>
+      <div class="tools m-md">
         <div class="seg" data-opt="font" role="group" aria-label="{{font}}" title="{{font}}">
           <button data-v="keep" title="{{font_keep_hint}}">{{font_keep}}</button>
           <button data-v="sans">{{font_sans}}</button>
@@ -87,14 +93,16 @@
         </div>
       </div>
     </div>
-    <div class="paper"><article id="out" class="out"></article><p class="empty-note">{{empty}}</p></div>
+    <div class="paper m-md"><article id="out" class="out"></article></div>
+    <textarea id="mdOut" class="m-rich" spellcheck="false" aria-label="{{markdown}}"></textarea>
+    <p class="empty-note"><span class="m-md">{{empty}}</span><span class="m-rich">{{empty_md}}</span></p>
     <div class="actions">
-      <button id="copyText" class="ghost" title="{{copy_text_hint}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h9M5 18h6"/></svg><span class="label">{{copy_text}}</span></button>
+      <button id="copyText" class="ghost m-md" title="{{copy_text_hint}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h9M5 18h6"/></svg><span class="label">{{copy_text}}</span></button>
       <button id="download" class="ghost icon" title="{{download}}" aria-label="{{download}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg></button>
       <button id="copy" class="primary" title="{{copy_hint}}">
         <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
         <svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-        <span class="label">{{copy}}</span>
+        <span class="label" data-md="{{copy}}" data-rich="{{copy_md}}">{{copy}}</span>
       </button>
     </div>
   </section>
@@ -117,7 +125,9 @@
 <script>window.M2R_I18N = {{i18n_json}};</script>
 <script src="/mark2rich/assets/marked.js?v={{v_marked}}"></script>
 <script src="/mark2rich/assets/purify.js?v={{v_purify}}"></script>
+<script src="/mark2rich/assets/turndown.js?v={{v_turndown}}"></script>
 <script src="/mark2rich/assets/convert.js?v={{v_convert}}"></script>
+<script src="/mark2rich/assets/tomd.js?v={{v_tomd}}"></script>
 <script src="/mark2rich/assets/app.js?v={{v_app}}"></script>
 </body>
 </html>

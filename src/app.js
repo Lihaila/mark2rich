@@ -1,11 +1,20 @@
-// mark2rich UI: editor ⇄ live preview, file open/drop, copy as rich text.
+// mark2rich UI. Two directions:
+//   md   Markdown (textarea #md)        → rich-text preview (#out)   → copy rich text
+//   rich rich text (contenteditable #rich) → Markdown (#mdOut)       → copy Markdown
+// The swap button carries the content across, so a round trip is one click each way.
 (function () {
   "use strict";
   const T = window.M2R_I18N; // strings for this page's language, injected by build.py
   const $ = (s) => document.querySelector(s);
-  const md = $("#md"), out = $("#out"), drop = $("#drop"), file = $("#file"), toast = $("#toast");
-  const KEY = "m2r.md", OPT = "m2r.opts";
+  const md = $("#md"), out = $("#out"), rich = $("#rich"), mdOut = $("#mdOut");
+  const drop = $("#drop"), file = $("#file"), toast = $("#toast"), body = document.body;
+  const KEY = "m2r.md", RKEY = "m2r.rich", OPT = "m2r.opts", MODE = "m2r.mode";
+  const safeJSON = (s) => { try { return JSON.parse(s) || {}; } catch { return {}; } };
+  const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* quota or private mode */ } };
 
+  let mode = location.hash === "#to-md" ? "rich" : location.hash === "#to-rich" ? "md" : (localStorage.getItem(MODE) === "rich" ? "rich" : "md");
+
+  // ---- options (md → rich) --------------------------------------------------------------
   const opts = Object.assign({ font: "keep", divider: "line" }, safeJSON(localStorage.getItem(OPT)));
   document.querySelectorAll("[data-opt]").forEach((g) => {
     const name = g.dataset.opt;
@@ -14,34 +23,124 @@
       b.addEventListener("click", () => {
         opts[name] = b.dataset.v;
         g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-        localStorage.setItem(OPT, JSON.stringify(opts));
+        store(OPT, JSON.stringify(opts));
         update();
       });
     });
   });
 
-  function safeJSON(s) { try { return JSON.parse(s) || {}; } catch { return {}; } }
-
+  // ---- render ---------------------------------------------------------------------------
   let rendered = null;
+  const CJK = /[぀-ヿ㐀-鿿가-힯]/g;
+  function count(text) {
+    // words for Latin text, characters for CJK (each CJK run would otherwise count as one word)
+    const words = (text.match(/[\p{L}\p{N}]+/gu) || []).length;
+    const cjk = (text.match(CJK) || []).length;
+    const runs = (text.match(/[぀-ヿ㐀-鿿가-힯]+/g) || []).length;
+    $("#count").textContent = T.count.replace("{n}", (words + cjk - runs).toLocaleString());
+  }
   function update() {
-    rendered = Mark2rich.render(md.value, opts);
-    out.replaceChildren(rendered.cloneNode(true));
-    const words = (md.value.match(/[\p{L}\p{N}]+/gu) || []).length;
-    const cjk = (md.value.match(/[぀-ヿ㐀-鿿가-힯]/g) || []).length;
-    $("#count").textContent = T.count.replace("{n}", (cjk ? cjk + words - (md.value.match(/[぀-ヿ㐀-鿿가-힯]+/g) || []).length : words).toLocaleString());
-    document.body.classList.toggle("empty", !md.value.trim());
+    if (mode === "md") {
+      rendered = Mark2rich.render(md.value, opts);
+      out.replaceChildren(rendered.cloneNode(true));
+      count(md.value);
+      body.classList.toggle("empty", !md.value.trim());
+    } else {
+      const has = rich.textContent.trim() || rich.querySelector("img, hr, table");
+      mdOut.value = has ? Mark2rich.toMarkdown(rich.innerHTML) : "";
+      count(rich.innerText || "");
+      body.classList.toggle("empty", !has);
+      rich.classList.toggle("blank", !has);
+    }
   }
 
   let timer;
-  md.addEventListener("input", () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => { update(); localStorage.setItem(KEY, md.value); }, 80);
-  });
-  // Tab indents inside the editor instead of leaving it.
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { update(); save(); }, 120); };
+  const save = () => mode === "md" ? store(KEY, md.value) : store(RKEY, rich.innerHTML.length < 2e6 ? rich.innerHTML : null);
+  md.addEventListener("input", later);
+  rich.addEventListener("input", later);
+  // Tab indents inside the Markdown editor instead of leaving it.
   md.addEventListener("keydown", (e) => {
     if (e.key !== "Tab" || e.metaKey || e.ctrlKey || e.altKey) return;
     e.preventDefault();
     document.execCommand("insertText", false, "  ");
+  });
+  // Pasting into the rich box: keep the HTML (sanitized), never scripts or styles.
+  rich.addEventListener("paste", (e) => {
+    const html = e.clipboardData.getData("text/html");
+    const text = e.clipboardData.getData("text/plain");
+    e.preventDefault();
+    if (html) insertRich(DOMPurify.sanitize(html, { FORBID_TAGS: ["style", "script", "meta", "link", "title", "form"] }));
+    else insertRich(Mark2rich.render(text, {}).innerHTML); // plain text (maybe Markdown): show it formatted
+  });
+  function insertRich(html) {
+    rich.focus();
+    if (!document.execCommand("insertHTML", false, html)) rich.insertAdjacentHTML("beforeend", html);
+    later();
+  }
+  function setRich(html) {
+    rich.innerHTML = DOMPurify.sanitize(html, { FORBID_TAGS: ["style", "script", "meta", "link", "title", "form"] });
+    rich.scrollTop = 0;
+    store(RKEY, rich.innerHTML);
+    update();
+  }
+  function setText(txt) {
+    md.value = txt;
+    md.focus();
+    md.setSelectionRange(0, 0);
+    md.scrollTop = 0;
+    store(KEY, txt);
+    update();
+  }
+
+  // ---- direction ------------------------------------------------------------------------
+  function setMode(m, carry) {
+    if (carry && m !== mode) {
+      // take the current result across so a round trip is one click
+      if (m === "rich" && md.value.trim()) setRichSilently(Mark2rich.render(md.value, { font: "keep" }).innerHTML);
+      if (m === "md" && mdOut.value.trim()) { md.value = mdOut.value; store(KEY, md.value); }
+    }
+    mode = m;
+    body.dataset.mode = m;
+    store(MODE, m);
+    document.querySelectorAll(".mode [data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m));
+    document.querySelectorAll("[data-md]").forEach((l) => { l.textContent = l.dataset[m === "md" ? "md" : "rich"]; l.dataset.label = l.textContent; });
+    file.accept = m === "md" ? ".md,.markdown,.mdown,.mkd,.txt,text/markdown,text/plain" : ".html,.htm,.md,.markdown,.txt,text/html,text/markdown,text/plain";
+    history.replaceState(null, "", m === "rich" ? "#to-md" : location.pathname + location.search);
+    update();
+  }
+  function setRichSilently(html) {
+    rich.innerHTML = DOMPurify.sanitize(html);
+    store(RKEY, rich.innerHTML);
+  }
+  document.querySelectorAll(".mode [data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode, true)));
+  $("#swap").addEventListener("click", () => setMode(mode === "md" ? "rich" : "md", true));
+
+  // ---- paste button --------------------------------------------------------------------
+  // Reads the clipboard straight in. Browsers that refuse (or ask and get "no") fall back to
+  // focusing the box so ⌘/Ctrl+V works.
+  $("#paste").addEventListener("click", async () => {
+    try {
+      if (mode === "rich" && navigator.clipboard.read) {
+        const items = await navigator.clipboard.read();
+        for (const it of items) {
+          if (it.types.includes("text/html")) { setRich(await (await it.getType("text/html")).text()); return say(T.pasted); }
+        }
+        for (const it of items) {
+          if (it.types.includes("text/plain")) { setRich(Mark2rich.render(await (await it.getType("text/plain")).text(), {}).innerHTML); return say(T.pasted); }
+        }
+        throw new Error("empty");
+      }
+      const txt = await navigator.clipboard.readText();
+      if (!txt.trim()) throw new Error("empty");
+      mode === "md" ? setText(txt) : setRich(Mark2rich.render(txt, {}).innerHTML);
+      say(T.pasted);
+    } catch {
+      const box = mode === "md" ? md : rich;
+      box.focus();
+      if (mode === "md") md.select(); else document.execCommand("selectAll");
+      say(T.pasteFallback);
+    }
   });
 
   // ---- open / drop a file -------------------------------------------------------------
@@ -49,15 +148,21 @@
     if (!f) return;
     if (f.size > 5 * 1024 * 1024) return say(T.tooBig, true);
     f.text().then((txt) => {
-      setText(txt);
+      const isHtml = /\.html?$/i.test(f.name) || f.type === "text/html";
+      if (mode === "md") {
+        if (isHtml) { setMode("rich"); setRich(txt); } else setText(txt);
+      } else {
+        setRich(isHtml ? txt : Mark2rich.render(txt, {}).innerHTML);
+      }
       say(T.loaded.replace("{f}", f.name));
     });
   }
   $("#open").addEventListener("click", () => file.click());
   file.addEventListener("change", () => { load(file.files[0]); file.value = ""; });
   let depth = 0;
+  const hasFile = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
   window.addEventListener("dragenter", (e) => { if (hasFile(e)) { depth++; drop.hidden = false; } });
-  window.addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; drop.hidden = true; } });
+  window.addEventListener("dragleave", (e) => { if (hasFile(e) && --depth <= 0) { depth = 0; drop.hidden = true; } });
   window.addEventListener("dragover", (e) => { if (hasFile(e)) e.preventDefault(); });
   window.addEventListener("drop", (e) => {
     if (!hasFile(e)) return;
@@ -65,42 +170,23 @@
     depth = 0; drop.hidden = true;
     load(e.dataTransfer.files[0]);
   });
-  const hasFile = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
 
-  // Paste button: read the clipboard straight into the editor. Browsers that refuse (or ask and
-  // get "no") fall back to focusing the box so ⌘/Ctrl+V works.
-  $("#paste").addEventListener("click", async () => {
-    try {
-      const txt = await navigator.clipboard.readText();
-      if (!txt.trim()) throw new Error("empty");
-      setText(txt);
-      say(T.pasted);
-    } catch {
-      md.focus();
-      md.select();
-      say(T.pasteFallback);
-    }
+  $("#sample").addEventListener("click", () => {
+    mode === "md" ? setText(T.sample) : setRich(Mark2rich.render(T.sample, { font: "keep" }).innerHTML);
   });
-  function setText(txt) {
-    md.value = txt;
-    md.focus();
-    md.setSelectionRange(0, 0);
-    md.scrollTop = 0;
-    localStorage.setItem(KEY, txt);
+  $("#clear").addEventListener("click", () => {
+    if (mode === "md") { md.value = ""; store(KEY, null); md.focus(); }
+    else { rich.innerHTML = ""; store(RKEY, null); rich.focus(); }
     update();
-  }
-
-  $("#sample").addEventListener("click", () => { md.value = T.sample; localStorage.setItem(KEY, md.value); update(); });
-  $("#clear").addEventListener("click", () => { md.value = ""; localStorage.removeItem(KEY); update(); md.focus(); });
+  });
 
   // ---- copy ---------------------------------------------------------------------------
   async function put(html, text) {
     if (window.ClipboardItem && navigator.clipboard?.write) {
       try {
-        await navigator.clipboard.write([new ClipboardItem({
-          "text/html": new Blob([html], { type: "text/html" }),
-          "text/plain": new Blob([text], { type: "text/plain" }),
-        })]);
+        const data = { "text/plain": new Blob([text], { type: "text/plain" }) };
+        if (html) data["text/html"] = new Blob([html], { type: "text/html" });
+        await navigator.clipboard.write([new ClipboardItem(data)]);
         return true;
       } catch { /* fall through */ }
     }
@@ -118,32 +204,40 @@
     return ok;
   }
 
-  async function copyRich() {
-    if (!md.value.trim()) return say(T.nothing, true);
-    const html = `<meta charset="utf-8">${rendered.outerHTML}`;
-    const ok = await put(html, Mark2rich.toText(rendered));
-    ok ? flash($("#copy"), T.copied) : say(T.failed, true);
+  async function copyMain() {
+    if (body.classList.contains("empty")) return say(T.nothing, true);
+    if (mode === "md") {
+      const ok = await put(`<meta charset="utf-8">${rendered.outerHTML}`, Mark2rich.toText(rendered));
+      ok ? flash($("#copy"), T.copied) : say(T.failed, true);
+    } else {
+      const ok = await put("", mdOut.value);
+      ok ? flash($("#copy"), T.copiedMd) : say(T.failed, true);
+    }
   }
   async function copyText() {
-    if (!md.value.trim()) return say(T.nothing, true);
+    if (body.classList.contains("empty")) return say(T.nothing, true);
     const ok = await put("", Mark2rich.toText(rendered));
     ok ? flash($("#copyText"), T.copiedShort) : say(T.failed, true);
   }
   function download() {
-    if (!md.value.trim()) return say(T.nothing, true);
-    const doc = `<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>mark2rich</title></head><body>\n${rendered.outerHTML}\n</body></html>\n`;
+    if (body.classList.contains("empty")) return say(T.nothing, true);
+    const [data, type, name] = mode === "md"
+      ? [`<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>mark2rich</title></head><body>\n${rendered.outerHTML}\n</body></html>\n`, "text/html", "mark2rich.html"]
+      : [mdOut.value, "text/markdown", "mark2rich.md"];
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([doc], { type: "text/html" }));
-    a.download = "mark2rich.html";
+    a.href = URL.createObjectURL(new Blob([data], { type: type + ";charset=utf-8" }));
+    a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
-  $("#copy").addEventListener("click", copyRich);
+  $("#copy").addEventListener("click", copyMain);
   $("#copyText").addEventListener("click", copyText);
   $("#download").addEventListener("click", download);
   document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === "c") { e.preventDefault(); copyRich(); }
+    if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === "c") { e.preventDefault(); copyMain(); }
   });
+  // The Markdown output is editable; keep its edits for copy and download.
+  mdOut.addEventListener("input", () => body.classList.toggle("empty", !mdOut.value.trim()));
 
   function flash(btn, label) {
     const l = btn.querySelector(".label");
@@ -163,7 +257,7 @@
 
   // ---- mobile tabs ----------------------------------------------------------------------
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
-    document.body.dataset.view = b.dataset.tab;
+    body.dataset.view = b.dataset.tab;
     document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
   }));
 
@@ -171,10 +265,13 @@
   const lang = $("#lang"), menu = $("#langMenu");
   lang.addEventListener("click", (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; lang.setAttribute("aria-expanded", !menu.hidden); });
   document.addEventListener("click", () => { menu.hidden = true; lang.setAttribute("aria-expanded", "false"); });
-  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", (e) => {
     document.cookie = `lang=${a.dataset.loc};path=/;max-age=31536000;samesite=lax`;
+    if (mode === "rich") { e.preventDefault(); location.href = a.href + "#to-md"; }
   }));
 
   md.value = localStorage.getItem(KEY) ?? T.sample;
-  update();
+  const savedRich = localStorage.getItem(RKEY);
+  rich.innerHTML = savedRich ? DOMPurify.sanitize(savedRich) : Mark2rich.render(T.sample, { font: "keep" }).innerHTML;
+  setMode(mode, false);
 })();
