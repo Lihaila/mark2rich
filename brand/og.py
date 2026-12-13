@@ -10,7 +10,7 @@ W, H = 1200, 630
 BG, CARD, SUNK = (250, 249, 245), (255, 255, 255), (240, 238, 230)
 INK, MUTED, FAINT, LINE = (20, 20, 19), (94, 93, 89), (135, 134, 127), (225, 221, 209)
 ACC, PINE = (193, 95, 60), (31, 75, 63)
-NOTO_B = os.path.expanduser("~/myProjects/model-auto-selector/og-fonts/NotoSansCJKsc-Bold.otf")
+NOTO_B = os.path.expanduser("~/myProjects/pickwise/og-fonts/NotoSansCJKsc-Bold.otf")
 SYS = "/System/Library/Fonts/"
 
 def font(path, index, size):
