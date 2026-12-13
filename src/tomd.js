@@ -124,6 +124,14 @@
     });
     td.addRule("table", { filter: "table", replacement: (c) => "\n\n" + c.replace(/\n+/g, "\n").trim() + "\n\n" });
     td.addRule("tableParts", { filter: ["thead", "tbody", "tfoot", "colgroup", "col", "caption"], replacement: (c) => c });
+    // Formulas made by mark2rich carry their LaTeX: give it back.
+    td.addRule("math", {
+      filter: (n) => n.nodeType === 1 && n.hasAttribute("data-tex"),
+      replacement: (c, n) => {
+        const tex = n.getAttribute("data-tex");
+        return n.hasAttribute("data-display") ? `\n\n$$\n${tex}\n$$\n\n` : `$${tex}$`;
+      },
+    });
     // Images keep alt + src; data: images are too big for Markdown, keep the alt only.
     td.addRule("img", {
       filter: "img",

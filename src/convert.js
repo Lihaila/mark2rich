@@ -51,16 +51,22 @@
     return d;
   }
 
+  // LaTeX is lifted out before marked (which would eat its backslashes and underscores) and put
+  // back afterwards as paste-safe rich text (see math.js).
   function parse(md) {
-    const html = global.marked.parse(emojify(md || ""), { gfm: true, breaks: false, async: false });
-    return global.DOMPurify.sanitize(html, { ADD_ATTR: ["start"], FORBID_TAGS: ["style", "form"] });
+    const M = global.Mark2richMath;
+    const { src, found } = M ? M.extract(md || "") : { src: md || "", found: [] };
+    const html = global.marked.parse(emojify(src), { gfm: true, breaks: false, async: false });
+    return { html: global.DOMPurify.sanitize(html, { ADD_ATTR: ["start"], FORBID_TAGS: ["style", "form"] }), found };
   }
 
   // opts: { font: keep|sans|serif, divider: line|text, size: number(px) }
   function render(md, opts) {
     opts = Object.assign({ font: "keep", divider: "line", size: 15 }, opts);
     const root = document.createElement("div");
-    root.innerHTML = parse(md);
+    const parsed = parse(md);
+    root.innerHTML = parsed.html;
+    if (global.Mark2richMath) global.Mark2richMath.inject(root, parsed.found);
     const doc = root.ownerDocument;
 
     // Task lists → ☐ / ☑ text. A real <input> never survives a paste.
@@ -198,6 +204,8 @@
         if (c.nodeType !== 1) continue;
         const t = c.tagName;
         if (/^H[1-6]$/.test(t)) out.push("", inline(c), "");
+        else if (t === "P" && c.children.length === 1 && c.firstElementChild.hasAttribute("data-display") && !c.textContent.replace(c.firstElementChild.textContent, "").trim())
+          out.push(math(c.firstElementChild), "");
         else if (t === "P") out.push(" ".repeat(parseInt((c.style.marginLeft || "0")) / 12 | 0) + inline(c), "");
         else if (t === "UL" || t === "OL") { list(c, depth); if (!depth) out.push(""); }
         else if (t === "BLOCKQUOTE") { const sub = toText(c).split("\n").map((l) => "> " + l); out.push(...sub, ""); }
@@ -219,7 +227,16 @@
         li.querySelectorAll(":scope > ul, :scope > ol").forEach((s) => list(s, depth + 1));
       }
     };
-    const inline = (el) => el.textContent.replace(/\s*\n\s*/g, " ").trim();
+    // formulas as linear text: x², (a+b)/2, √(x)
+    const math = (m) => global.Mark2richMath.text(m.getAttribute("data-tex"), m.hasAttribute("data-display"));
+    const inline = (el) => {
+      if (el.querySelector && el.querySelector("[data-tex], br")) {
+        el = el.cloneNode(true);
+        el.querySelectorAll("[data-tex]").forEach((m) => m.replaceWith(document.createTextNode(math(m))));
+        el.querySelectorAll("br").forEach((b) => b.replaceWith(document.createTextNode(" ")));
+      }
+      return el.textContent.replace(/\s*\n\s*/g, " ").trim();
+    };
     blocks(node, 0);
     return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
   }

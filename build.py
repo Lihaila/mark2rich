@@ -30,7 +30,7 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     assets = os.path.join(OUT, "assets")
     os.makedirs(assets)
-    for f in ["app.js", "convert.js", "tomd.js", "style.css"]:
+    for f in ["app.js", "math.js", "convert.js", "tomd.js", "style.css"]:
         shutil.copy(os.path.join(SRC, f), assets)
     shutil.copy(os.path.join(SRC, "vendor", "marked.js"), assets)
     shutil.copy(os.path.join(SRC, "vendor", "purify.js"), assets)
@@ -39,7 +39,7 @@ def main():
         shutil.copy(os.path.join(ROOT, "brand", "out", f), assets)
     shutil.copy(os.path.join(ROOT, "brand", "logo.svg"), assets)
     ver = {k: h(os.path.join(assets, f)) for k, f in
-           [("v_css", "style.css"), ("v_app", "app.js"), ("v_convert", "convert.js"), ("v_marked", "marked.js"), ("v_purify", "purify.js"), ("v_turndown", "turndown.js"), ("v_tomd", "tomd.js")]}
+           [("v_css", "style.css"), ("v_app", "app.js"), ("v_math", "math.js"), ("v_convert", "convert.js"), ("v_marked", "marked.js"), ("v_purify", "purify.js"), ("v_turndown", "turndown.js"), ("v_tomd", "tomd.js")]}
 
     tpl = open(os.path.join(SRC, "index.html")).read()
     hreflang = "\n".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{URL}/{l}/">' for l in LOCALES)

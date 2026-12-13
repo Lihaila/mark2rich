@@ -14,6 +14,7 @@ Text from ChatGPT, Claude, GitHub or your notes is often Markdown. Pasted into G
 
 - **Markdown → rich text:** type, paste, use the Paste button, or open or drop a `.md` file. A live preview shows exactly what will be copied.
 - **Copies safely:** every style is inline (editors throw away stylesheets), lists are real nested lists, checklists become ☐ / ☑, emojis stay Unicode (`:rocket:` shortcodes too), tables keep borders and alignment, and code keeps its monospace and line breaks.
+- **Math (LaTeX):** `$…$`, `$$…$$`, `\(…\)` and `\[…\]` become Unicode, italics, superscripts and linear fractions like `(a+b)/2`, so formulas survive editors that drop MathML and images. Converting back gives the LaTeX again.
 - **Dividers your way:** a real line, or a `────` text line for editors that drop lines (Slack, LinkedIn).
 - **Font:** keep the font of the editor you paste into, or use sans or serif.
 - **Rich text → Markdown:** paste from Google Docs, Word, Notion, a web page or an email and get clean Markdown, with headings, lists, links, tables, code and checklists. Google Docs and Word markup is cleaned up first.

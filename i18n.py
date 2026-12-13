@@ -41,6 +41,10 @@ Here's where things stand. **Bold**, *italic*, ~~struck~~, `inline code` and [a 
 | Visitors | 12,400 | 14,630 |
 | Signups | 310 | 366 |
 
+Math works too: $E = mc^2$, and a formula on its own line:
+
+$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$$
+
 ```js
 const greet = (name) => `Hello, ${name}!`;
 ```
@@ -77,6 +81,10 @@ const greet = (name) => `Hello, ${name}!`;
 |:--|--:|--:|
 | 访客 | 12,400 | 14,630 |
 | 注册 | 310 | 366 |
+
+也支持数学公式：$E = mc^2$，单独一行的公式：
+
+$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$$
 
 ```js
 const greet = (name) => `你好，${name}！`;
@@ -115,6 +123,10 @@ const greet = (name) => `你好，${name}！`;
 | 訪問者 | 12,400 | 14,630 |
 | 登録 | 310 | 366 |
 
+数式も使えます：$E = mc^2$、独立した行の数式：
+
+$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$$
+
 ```js
 const greet = (name) => `こんにちは、${name}さん！`;
 ```
@@ -151,6 +163,10 @@ const greet = (name) => `こんにちは、${name}さん！`;
 |:--|--:|--:|
 | 방문자 | 12,400 | 14,630 |
 | 가입 | 310 | 366 |
+
+수식도 됩니다: $E = mc^2$, 한 줄짜리 수식:
+
+$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$$
 
 ```js
 const greet = (name) => `안녕하세요, ${name}님!`;
