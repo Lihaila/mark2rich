@@ -420,12 +420,14 @@
     return lines.map((r) => r.join("")).join(br);
   }
 
-  const FONT_STACK = "'Times New Roman', Times, 'Noto Serif', serif";
+  // A sturdy serif, a little larger than the text: Times at the text's size reads small and thin
+  // next to a sans font. Display formulas are larger again, like LaTeX's.
+  const FONT_STACK = "Cambria, 'STIX Two Text', 'Noto Serif', Georgia, 'Times New Roman', serif";
 
   function html(tex, display) {
     let body;
     try { body = emit(parse(tex), { html: true, display }).trim(); } catch { body = esc(tex); }
-    return `<span data-tex="${esc(tex)}"${display ? ' data-display="1"' : ""} style="font-family:${FONT_STACK};">${body}</span>`;
+    return `<span data-tex="${esc(tex)}"${display ? ' data-display="1"' : ""} style="font-family:${FONT_STACK};font-size:${display ? "1.3em" : "1.12em"};">${body}</span>`;
   }
   function text(tex, display) {
     try { return emit(parse(tex), { html: false, display }).trim(); } catch { return tex; }
