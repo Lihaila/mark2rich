@@ -41,9 +41,13 @@ Here's where things stand. **Bold**, *italic*, ~~struck~~, `inline code` and [a 
 | Visitors | 12,400 | 14,630 |
 | Signups | 310 | 366 |
 
-Math works too: $E = mc^2$, and a formula on its own line:
+## Math 🧮
 
-$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$$
+Signup rate this week: $\\frac{366}{14630} \\approx 2.5\\%$. If signups keep growing by $g = 18\\%$ a week, after $t$ weeks:
+
+$$S_t = S_0 (1 + g)^t$$
+
+Classics paste too: $e^{i\\pi} + 1 = 0$, and $\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$.
 
 ```js
 const greet = (name) => `Hello, ${name}!`;
@@ -82,9 +86,13 @@ const greet = (name) => `Hello, ${name}!`;
 | 访客 | 12,400 | 14,630 |
 | 注册 | 310 | 366 |
 
-也支持数学公式：$E = mc^2$，单独一行的公式：
+## 数学公式 🧮
 
-$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$$
+本周注册率：$\\frac{366}{14630} \\approx 2.5\\%$。如果注册量每周增长$g = 18\\%$，$t$周后：
+
+$$S_t = S_0 (1 + g)^t$$
+
+经典公式也没问题：$e^{i\\pi} + 1 = 0$，以及$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$。
 
 ```js
 const greet = (name) => `你好，${name}！`;
@@ -123,9 +131,13 @@ const greet = (name) => `你好，${name}！`;
 | 訪問者 | 12,400 | 14,630 |
 | 登録 | 310 | 366 |
 
-数式も使えます：$E = mc^2$、独立した行の数式：
+## 数式 🧮
 
-$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$$
+今週の登録率：$\\frac{366}{14630} \\approx 2.5\\%$。登録数が毎週 $g = 18\\%$ 伸び続けると、$t$ 週後は：
+
+$$S_t = S_0 (1 + g)^t$$
+
+定番の式もそのまま：$e^{i\\pi} + 1 = 0$、$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$。
 
 ```js
 const greet = (name) => `こんにちは、${name}さん！`;
@@ -164,9 +176,13 @@ const greet = (name) => `こんにちは、${name}さん！`;
 | 방문자 | 12,400 | 14,630 |
 | 가입 | 310 | 366 |
 
-수식도 됩니다: $E = mc^2$, 한 줄짜리 수식:
+## 수식 🧮
 
-$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$$
+이번 주 가입률: $\\frac{366}{14630} \\approx 2.5\\%$. 가입자가 매주 $g = 18\\%$씩 늘면 $t$주 뒤에는:
+
+$$S_t = S_0 (1 + g)^t$$
+
+유명한 공식도 그대로: $e^{i\\pi} + 1 = 0$, 그리고 $\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}$.
 
 ```js
 const greet = (name) => `안녕하세요, ${name}님!`;
