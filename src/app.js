@@ -292,8 +292,21 @@
 
   // ---- language menu -------------------------------------------------------------------
   const lang = $("#lang"), menu = $("#langMenu");
-  lang.addEventListener("click", (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; lang.setAttribute("aria-expanded", !menu.hidden); });
-  document.addEventListener("click", () => { menu.hidden = true; lang.setAttribute("aria-expanded", "false"); });
+  // Same behavior as lihaila.com: hover opens it with a mouse, a tap opens it on touch screens.
+  const pick = lang.closest(".lang-pick");
+  const setOpen = (o) => { menu.hidden = !o; lang.setAttribute("aria-expanded", String(o)); };
+  const hoverable = () => matchMedia("(hover: hover)").matches;
+  let leave, hoverOpenedAt = 0;
+  lang.addEventListener("click", (e) => {
+    e.stopPropagation();
+    // If hover just opened the menu, clicking the button keeps it open instead of snapping shut.
+    if (!menu.hidden && Date.now() - hoverOpenedAt < 450) return;
+    setOpen(menu.hidden);
+  });
+  pick.addEventListener("mouseenter", () => { if (!hoverable()) return; clearTimeout(leave); if (menu.hidden) hoverOpenedAt = Date.now(); setOpen(true); });
+  pick.addEventListener("mouseleave", () => { if (hoverable()) leave = setTimeout(() => setOpen(false), 180); });
+  document.addEventListener("click", (e) => { if (!pick.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
   menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", (e) => {
     document.cookie = `lang=${a.dataset.loc};path=/;max-age=31536000;samesite=lax`;
     if (mode === "rich") { e.preventDefault(); location.href = a.href + "#to-md"; }
