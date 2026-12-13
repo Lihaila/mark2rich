@@ -16,7 +16,12 @@ OUT = os.path.join(ROOT, "dist", "mark2rich")
 URL = "https://lihaila.com/mark2rich"
 e = lambda s: html.escape(s, quote=True)
 
-FLAGS = json.load(open(os.path.join(SRC, "partials", "flags.json")))  # same flags as Pickwise
+# Same switcher as lihaila.com: a monochrome globe and a short locale label, no flags.
+LANG_CODE = {"en": "EN", "cn": "中文", "jp": "日本語", "kr": "한국어"}
+GLOBE_SVG = ('<svg class="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+             'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/>'
+             '<path d="M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/></svg>')
 SOCIAL = open(os.path.join(SRC, "partials", "social.html")).read().rstrip()  # same links as the lihaila.com footer
 LOGO = open(os.path.join(ROOT, "brand", "logo.svg")).read().replace(
     "<svg ", '<svg class="logo" aria-hidden="true" ', 1).replace('id="g"', 'id="m2r-g"').replace("url(#g)", "url(#m2r-g)")
@@ -47,7 +52,7 @@ def main():
     for loc in LOCALES:
         T = S[loc]
         menu = "".join(f'<a href="/mark2rich/{l}/" lang="{HTML_LANG[l]}" hreflang="{HTML_LANG[l]}" data-loc="{l}"'
-                       f'{" aria-current=\"true\"" if l == loc else ""}>{FLAGS[l]}{LANG_NAME[l]}</a>' for l in LOCALES)
+                       f'{" aria-current=\"true\"" if l == loc else ""}><span>{LANG_NAME[l]}</span><span class="lang-tag">{LANG_CODE[l]}</span></a>' for l in LOCALES)
         facts = "".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in T["facts"])
         org = {"@type": "Organization", "name": "Lihai La LLC", "url": "https://lihaila.com/",
                "logo": "https://lihaila.com/attached_assets/products/mark2rich-icon.png"}
@@ -64,7 +69,7 @@ def main():
                                 for q, ans in T["faq"]]}
         faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in T["faq"])
         vals = dict(ver, html_lang=HTML_LANG[loc], loc=loc, site_loc=loc, hreflang=hreflang, logo=LOGO,
-                    flag=FLAGS[loc], social=SOCIAL, lang_menu=menu, facts=facts,
+                    flag=f'{GLOBE_SVG}<span class="lang-code">{LANG_CODE[loc]}</span>', social=SOCIAL, lang_menu=menu, facts=facts,
                     ldjson=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                     faqld=json.dumps(faqld, ensure_ascii=False).replace("</", "<\\/"), faq_html=faq_html,
                     og_locale={"en": "en_US", "cn": "zh_CN", "jp": "ja_JP", "kr": "ko_KR"}[loc],

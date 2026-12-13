@@ -91,9 +91,14 @@ a { color: inherit; }
 .dropdown-menu a { padding: 9px 12px; border-radius: 8px; font-size: .9rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .dropdown-menu a:hover { background: var(--sunken); }
 .dropdown-menu a[aria-current="true"] { color: var(--accent); font-weight: 600; }
-.flag { stroke: none; display: block; width: 22px; height: 15px; border-radius: 2.5px; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
-.lang-pick > button { padding: 0; width: 34px; height: 34px; display: grid; place-items: center; background: none; border: 1px solid transparent; border-radius: 9px; cursor: pointer; }
-.lang-pick > button:hover { background: var(--sunken); border-color: var(--line); }
+.lang-pick > button { padding: 0 10px; height: 34px; display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid transparent; border-radius: 9px; color: var(--muted); font: inherit; cursor: pointer; }
+.lang-pick > button .icon-globe { width: 15px; height: 15px; flex: none; opacity: .8; }
+.lang-pick > button .lang-code { font-size: .8rem; font-weight: 560; letter-spacing: .02em; line-height: 1; }
+.lang-pick > button:hover, .lang-pick > button[aria-expanded="true"] { color: var(--ink); background: var(--sunken); border-color: var(--line); }
+.lang-pick .dropdown-menu { left: auto; right: 0; min-width: 176px; }
+.lang-pick .dropdown-menu a { display: flex; align-items: center; justify-content: space-between; gap: 14px; white-space: nowrap; }
+.lang-pick .dropdown-menu .lang-tag { font-size: .74rem; color: var(--faint); font-weight: 500; }
+.lang-pick .dropdown-menu a[aria-current="true"] .lang-tag { color: var(--accent); opacity: .8; }
 
 /* the app's own row under the header: what it does + which direction */
 .toolbar { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 12px; }
